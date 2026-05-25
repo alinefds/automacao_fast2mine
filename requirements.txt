@@ -1,0 +1,5 @@
+robotframework
+setuptools
+robotframework-browser
+pyyaml
+robotframework-appiumlibrary

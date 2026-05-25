@@ -1,0 +1,21 @@
+pesquisa:
+  amazon:
+    url: https://www.amazon.com.br/
+    input_pesquisa: //input[@id="twotabsearchtextbox"]
+    btn_pesquisa: //input[@id="nav-search-submit-button"]
+    produto: Kindle 16 GB
+
+  DuckDuckGo:
+    url: https://duckduckgo.com/
+    input_pesquisa: //input[@id="searchbox_input"]
+    btn_pesquisa: //button[@title="Pesquisar"]
+    produto: iPhone 17 pro
+
+  estanteVirtual:
+    url: https://www.estantevirtual.com.br
+    input_pesquisa: //input[@id="search"]
+    btn_pesquisa: //button[@aria-label="buscar produtos na loja"]
+    produto: Harry Potter
+  
+
+

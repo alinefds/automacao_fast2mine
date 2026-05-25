@@ -1,0 +1,34 @@
+pesquisa:
+  amazon:
+    url: https://www.amazon.com.br/
+    input_pesquisa: //android.widget.EditText[@resource-id="nav-search-keywords"]
+    btn_pesquisa: //android.widget.Button[@text="Lr"]
+    produto: Kindle 16 GB
+
+  DuckDuckGo:
+    url: https://duckduckgo.com/
+    input_pesquisa: //android.view.View[@resource-id="searchbox_homepage"]//android.widget.EditText[1]
+    btn_pesquisa: //android.view.View[@resource-id="searchbox_homepage"]//android.widget.Button[@text="Pesquisar"]
+    produto: iPhone 17 pro
+
+  estanteVirtual:
+    url: https://www.estantevirtual.com.br
+    input_pesquisa: //android.widget.EditText[@resource-id="search"]
+    btn_pesquisa: //android.widget.Button[@text="buscar produtos na loja"]
+    produto: Dom Casmurro
+
+capabilitiesAndroid:
+    REMOTE_URL: http://localhost:4723
+    PLATFORM_NAME: Android
+    DEVICE_NAME: Android Emulator
+    AUTOMATION_NAME: UIAutomator2
+    UDID: emulator-5554
+    BROWSER: Chrome
+    AUTO_GRANT_PERMISSIONS: true
+
+chrome:
+  signin_dismiss: com.android.chrome:id/signin_fre_dismiss_button
+  more_button: com.android.chrome:id/more_button
+  sync_button: com.android.chrome:id/ack_button
+  close_button: //android.widget.Button[@text="close"] 
+  negative_button: //*[@resource-id="com.android.chrome:id/tab_modal_dialog_container"]//*[@resource-id="com.android.chrome:id/negative_button"] 
