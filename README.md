@@ -1,42 +1,101 @@
-# Automação sobre filtro de pesquisa
-Projeto responsável por prover os scripts de automação de testes.
+# 🤖 Automação de Testes – Web & Mobile
 
-## 🚀 Começando
-Essas instruções permitirão que você obtenha uma cópia do projeto em operação na sua máquina local para fins de desenvolvimento e teste.
+Este projeto contém automação de testes para **Web e Mobile**, utilizando Robot Framework.
 
-### 📋 Pré-requisitos
-Necessário que tenha instalado a ultima versão do [Python](https://www.python.org/downloads/).<br>
-Necessário que tenha instalado a ultima versão do [Visual Studio Code](https://code.visualstudio.com/download)<br>
-Necessário que tenha instalado a ultima versão do [GIT](https://git-scm.com/downloads)<br>
-Necessário que tenha instalado a ultima versão do [Node.js®](https://nodejs.org/pt/download/)
+- Web: testes automatizados em aplicações web
+- Mobile: testes automatizados em aplicativos Android utilizando Appium
 
-### 🔧 Instalação
+## 🚀 Tecnologias
+
+### Web
+- Robot Framework
+- Playwright
+
+### Mobile
+- Robot Framework
+- Appium
+- Android Emulator / Device físico
+
+### Geral
+- Python
+- Node.js
+- Git
+- Java JDK
+- Android Studio
+- Visual Studio Code
+
+
+## 📋 Pré-requisitos
+
+Necessário que tenha instalado a ultima versão do [Python](https://www.python.org/downloads/)\
+Necessário que tenha instalado a ultima versão do [Visual Studio Code](https://code.visualstudio.com/download)\
+Necessário que tenha instalado a ultima versão do [GIT](https://git-scm.com/downloads)\
+Necessário que tenha instalado a ultima versão do [Node.js®](https://nodejs.org/pt/download/)\
+Necessário que tenha instalado a ultima versão do [Android Studio](https://developer.android.com/studio?hl=pt-br)\
+Necessário que tenha instalado a ultima versão do [Java JDK](https://www.oracle.com/java/technologies/downloads/)
+
+## 🔧 Instalação
+
 Ao abrir o VS code, execute os passos abaixo para baixar o projeto:
 1) Clique na opção Source Control (CTLR+Shift+G G);
 2) Clique em "Clone Repository";
 3) E digite o seguinte caminho:
 ```
-
+https://github.com/alinefds/automacao_fast2mine.git
 ```
 4) E selecione a pasta onde será armazenado o projeto.
-
 
 ## ⚙️ Executando os testes
 Antes de iniciar o projeto, precisamos instalar todas a libraries necessário para a execução dos testes automatizados. Para isso, executaremos o seguinte comando no terminal do vs code após abrir devidamente o projeto:
 ```
 pip install --upgrade -r requirements.txt
 ```
+- Web (se usar browser automation):
 ```
 rfbrowser init
 ```
+- Mobile:
+```
+npm install -g appium
+```
 
-Após isso, para executar os testes, execute o seguinte comando:
+## 🌐 Execução Web
+
+Rodar testes por ambiente:
+
+robot -d ./reports/web -v ambiente:amazon -i pesquisa_web .\
+robot -d ./reports/web -v ambiente:DuckDuckGo -i pesquisa_web .\
+robot -d ./reports/web -v ambiente:estanteVirtual -i pesquisa_web .
+
+## 📱 Execução Mobile
+
+Antes de rodar:
+
+- Emulador ou device conectado
 ```
-robot -d ./reports -v ambiente:amazon -i pesquisa .
+adb devices
 ```
+- Appium server ativo
 ```
-robot -d ./reports -v ambiente:DuckDuckGo -i pesquisa .
+npx appium
 ```
-```
-robot -d ./reports -v ambiente:estanteVirtual -i pesquisa .
-```
+Rodar testes por ambiente:
+
+robot -d ./reports/mobile -v ambiente:amazon -i pesquisa_mobile .\
+robot -d ./reports/mobile -v ambiente:DuckDuckGo -i pesquisa_mobile .\
+robot -d ./reports/mobile -v ambiente:estanteVirtual -i pesquisa_mobile .
+
+## 📊 Reports
+
+Web:
+./reports/web
+
+Mobile:
+./reports/mobile
+
+## ⚙️ Estratégia
+
+- Page Object Model para Web e Mobile
+- Reutilização de keywords
+- Execução por tags
+- Suporte a múltiplos ambientes via variável `ambiente`
